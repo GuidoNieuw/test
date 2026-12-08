@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nieuwlaats Spelen — stijlvoorbeelden</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Yellowtail&family=Press+Start+2P&family=Racing+Sans+One&family=Teko:wght@500;600;700&family=Barlow+Condensed:ital,wght@1,600;1,800;1,900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;overflow-x:hidden;transition:background .4s}
+button{font:inherit;cursor:pointer}
+
+/* ───────── wisselbalk (neutraal, hoort niet bij de stijl) ───────── */
+.wissel{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:60;display:flex;gap:6px;align-items:center;
+  background:rgba(10,10,14,.86);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:5px;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:13px;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.wissel button{border:0;background:transparent;color:#cfd3dc;padding:7px 14px;border-radius:999px;font-weight:600;white-space:nowrap}
+.wissel button.aan{background:#fff;color:#111}
+.wissel .sep{width:1px;height:20px;background:rgba(255,255,255,.18)}
+.wissel #shinyKnop.aan{background:linear-gradient(90deg,#ffe27a,#ff9de2,#8ef0ff);color:#111}
+.uitleg{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);z-index:60;font:12px system-ui,sans-serif;color:rgba(255,255,255,.75);
+  background:rgba(10,10,14,.7);padding:5px 12px;border-radius:999px;white-space:nowrap}
+@media(max-width:640px){.wissel{font-size:11px}.wissel button{padding:6px 9px}.uitleg{display:none}}
+
+/* ───────── gedeelde opbouw ───────── */
+.achter{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;display:none}
+.podium{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:70px 28px 56px;
+  display:grid;grid-template-columns:1.55fr 1fr;grid-template-areas:"logo logo" "bord kaart" "voet voet";gap:22px 34px;align-items:start}
+.logo-plek{grid-area:logo;display:flex;justify-content:center}
+.logo{display:none}
+.bord{grid-area:bord}
+.kaart-plek{grid-area:kaart;display:flex;justify-content:center}
+.voet{grid-area:voet}
+@media(max-width:920px){.podium{grid-template-columns:1fr;grid-template-areas:"logo" "bord" "kaart" "voet";padding:64px 14px 40px}}
+
+.bord-kop{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.rij{display:grid;grid-template-columns:52px 78px 1fr repeat(4,54px) 78px;align-items:center;gap:6px;cursor:pointer}
+.rij .naam{display:flex;flex-direction:column;min-width:0}
+.rij .naam b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:inherit}
+.rij .g,.rij .tot,.rij-kop span{text-align:center}
+.rij .gap{display:none;font-style:normal}
+.pos .po{display:none}
+@media(max-width:640px){.rij{grid-template-columns:34px 56px 0 repeat(4,1fr) 54px;gap:4px}.rij .naam,.rij-kop span:nth-child(3){visibility:hidden}}
+
+.kaart{position:relative;width:min(340px,100%);aspect-ratio:63/88;overflow:hidden;display:flex;flex-direction:column;isolation:isolate}
+.k-portret{position:relative;overflow:hidden;flex:0 0 44%;display:flex;align-items:flex-end;justify-content:center}
+.k-portret svg{height:92%;width:auto;display:block}
+.sil-px{display:none !important}
+.k-stats{display:grid;gap:5px}
+.stat{display:grid;grid-template-columns:78px 1fr 26px;align-items:center;gap:6px}
+.stat .balk{height:8px;position:relative;overflow:hidden}
+.stat .balk i{position:absolute;inset:0 auto 0 0}
+.holo,.banier{display:none}
+.kaart.shiny .holo{display:block;position:absolute;inset:0;z-index:5;pointer-events:none}
+.kaart.shiny .banier{display:block;position:absolute;z-index:6}
+.banier span{display:none}
+
+.paraaf{display:flex;align-items:center;justify-content:center;gap:9px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;opacity:.85;margin-top:6px}
+.paraaf .maker-logo{display:none;width:120px;flex:none;aspect-ratio:var(--ar,4);-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat}
+.paraaf.ok .maker-logo{display:block}
+.paraaf.ok .maker-tekst{display:none}
+.maker-tekst{font-size:13px;letter-spacing:.04em;text-transform:none}
+
+/* ═════════════════════ A · NEON SYNTHWAVE ═════════════════════ */
+.s-a{--roze:#ff2bd6;--cyaan:#22e6ff;--geel:#ffd23f;--paars:#7a2cff;background:#0b0221;color:#f4eaff;font-family:Rajdhani,sans-serif}
+.s-a .achter-a{display:block;background:radial-gradient(ellipse at 50% 110%,#3b0a6b 0%,#0b0221 60%)}
+.zon{position:absolute;left:50%;top:12vh;width:min(560px,80vw);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;
+  background:linear-gradient(180deg,#ffe86b 0%,#ff8a3d 40%,#ff2bd6 75%,#a01aff 100%);opacity:.32;filter:blur(.5px)}
+.zon-streep{position:absolute;left:50%;top:12vh;width:min(560px,80vw);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;
+  background:repeating-linear-gradient(180deg,transparent 0 16px,#0b0221 16px 24px);clip-path:inset(52% 0 0 0)}
+.vloer{position:absolute;left:-50%;right:-50%;bottom:0;height:46vh;
+  background-image:linear-gradient(rgba(255,43,214,.9) 2px,transparent 2px),linear-gradient(90deg,rgba(255,43,214,.9) 2px,transparent 2px);
+  background-size:64px 64px;transform:perspective(320px) rotateX(62deg);transform-origin:bottom;animation:vloer 1.6s linear infinite;opacity:.42;
+  -webkit-mask-image:linear-gradient(transparent,#000 55%);mask-image:linear-gradient(transparent,#000 55%)}
+@keyframes vloer{to{background-position:0 64px}}
+.s-a .logo-a{display:block;text-align:center;line-height:1}
+.la-top{font-family:Orbitron,sans-serif;font-weight:900;font-size:clamp(38px,7.2vw,92px);letter-spacing:.05em;display:inline-block;transform:skewX(-9deg);
+  background:linear-gradient(180deg,#f2fbff 0%,#a8e3ff 42%,#2b1460 49%,#ff7fe0 53%,#ffe0fa 80%,#fff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 14px rgba(34,230,255,.55)) drop-shadow(0 3px 0 #3a0d6e)}
+.la-script{font-family:Yellowtail,cursive;font-size:clamp(46px,7.6vw,104px);color:#fff;margin-top:-.42em;transform:rotate(-6deg);
+  text-shadow:0 0 4px #fff,0 0 12px var(--roze),0 0 28px var(--roze),0 0 54px var(--roze);animation:flikker 5s infinite}
+@keyframes flikker{0%,18%,22%,62%,64%,100%{opacity:1}20%,63%{opacity:.55}}
+.la-tag{font-family:Orbitron,sans-serif;font-weight:700;font-size:12px;letter-spacing:.42em;color:var(--geel);margin-top:4px;text-shadow:0 0 10px rgba(255,210,63,.7)}
+.s-a .bord{background:linear-gradient(180deg,rgba(28,8,66,.82),rgba(12,3,34,.88));border-radius:16px;padding:18px 18px 12px;
+  box-shadow:0 0 0 2px var(--cyaan),0 0 26px rgba(34,230,255,.45),inset 0 0 40px rgba(255,43,214,.16)}
+.s-a .bord-kop h2{margin:0;font-family:Orbitron,sans-serif;font-weight:900;font-size:24px;letter-spacing:.12em;color:var(--cyaan);text-shadow:0 0 12px rgba(34,230,255,.8)}
+.s-a .bord-kop p{margin:0;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:#d9b8ff}
+.s-a .bord-kop p b{color:var(--roze);text-shadow:0 0 8px var(--roze)}
+.s-a .rij-kop{cursor:default;font-family:Orbitron,sans-serif;font-size:11px;letter-spacing:.14em;color:#a98ad8;padding:4px 10px}
+.s-a .rij:not(.rij-kop){padding:9px 10px;border-radius:10px;margin-top:6px;background:rgba(255,255,255,.035);border:1px solid rgba(122,44,255,.35);transition:.2s}
+.s-a .rij:not(.rij-kop):hover,.s-a .rij.gekozen{background:rgba(34,230,255,.1);border-color:var(--cyaan)}
+.s-a .pos{font-family:Orbitron,sans-serif;font-weight:900;font-size:22px;color:#c9b3f0;text-align:center}
+.s-a .rij:nth-child(2) .pos{color:var(--geel);text-shadow:0 0 12px var(--geel)}
+.s-a .ini{font-family:Orbitron,sans-serif;font-weight:900;font-size:22px;letter-spacing:.06em;color:var(--kleur);text-shadow:0 0 10px var(--kleur)}
+.s-a .naam{font-size:17px;font-weight:600;color:#efe3ff}
+.s-a .g{font-family:Orbitron,sans-serif;font-weight:700;font-size:17px;color:#e8dcff}
+.s-a .g.open{color:var(--roze);animation:puls 1.4s ease-in-out infinite}
+@keyframes puls{50%{opacity:.35}}
+.s-a .tot{font-family:Orbitron,sans-serif;font-weight:900;font-size:26px;color:var(--geel);text-shadow:0 0 12px rgba(255,210,63,.75)}
+.s-a .kaart{border-radius:18px;padding:13px;gap:9px;background:linear-gradient(165deg,#22094d 0%,#0e0329 60%,#1b0638 100%);
+  box-shadow:0 0 0 2px var(--roze),0 0 30px rgba(255,43,214,.55),inset 0 0 34px rgba(34,230,255,.14)}
+.s-a .k-kop{display:flex;justify-content:space-between;align-items:center}
+.s-a .k-ini{font-family:Orbitron,sans-serif;font-weight:900;font-size:30px;letter-spacing:.06em;color:var(--kleur);text-shadow:0 0 12px var(--kleur)}
+.s-a .k-rang{font-family:Orbitron,sans-serif;font-weight:700;font-size:12px;letter-spacing:.14em;color:#0b0221;background:var(--geel);padding:4px 9px;border-radius:6px;box-shadow:0 0 14px rgba(255,210,63,.6)}
+.s-a .k-portret{border-radius:12px;background:
+  linear-gradient(rgba(34,230,255,.18) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,rgba(34,230,255,.18) 1px,transparent 1px) 0 0/22px 22px,
+  radial-gradient(circle at 50% 30%,#ff2bd6 0%,#5b16a8 55%,#170540 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.s-a .sil{fill:#0b0221;opacity:.85}
+.s-a .k-naam{font-family:Orbitron,sans-serif;font-weight:900;font-size:17px;letter-spacing:.04em;line-height:1.1;text-transform:uppercase}
+.s-a .k-klasse{font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--cyaan);margin-top:-6px}
+.s-a .stat{font-size:12px;font-weight:700;letter-spacing:.14em;color:#cdb7f2}
+.s-a .stat .balk{border-radius:99px;background:rgba(255,255,255,.1)}
+.s-a .stat .balk i{border-radius:99px;background:linear-gradient(90deg,var(--cyaan),var(--roze));box-shadow:0 0 10px var(--roze)}
+.s-a .stat b{font-family:Orbitron,sans-serif;font-size:13px;color:#fff;text-align:right}
+.s-a .k-move{font-family:Orbitron,sans-serif;font-weight:700;font-size:12px;letter-spacing:.08em;color:var(--geel)}
+.s-a .k-quote{font-size:14px;font-style:italic;color:#e6d6ff;line-height:1.2}
+.s-a .k-voet{margin-top:auto;display:flex;justify-content:space-between;font-family:Orbitron,sans-serif;font-size:10px;letter-spacing:.16em;color:#9b7fd0}
+.s-a .k-voet b{color:var(--geel);font-size:12px}
+.s-a .kaart.shiny{box-shadow:0 0 0 3px var(--geel),0 0 40px rgba(255,210,63,.7),0 0 80px rgba(255,43,214,.45)}
+.s-a .holo{background:linear-gradient(115deg,transparent 22%,rgba(255,60,220,.42) 36%,rgba(60,255,255,.42) 46%,rgba(255,255,90,.42) 56%,transparent 70%);
+  background-size:260% 260%;mix-blend-mode:color-dodge;animation:holo 3.2s linear infinite}
+@keyframes holo{0%{background-position:100% 100%}100%{background-position:0 0}}
+.s-a .banier{top:47%;left:-12%;right:-12%;transform:rotate(-8deg);text-align:center;padding:6px 0;background:var(--roze);color:#fff;
+  font-family:Orbitron,sans-serif;font-weight:900;font-size:16px;letter-spacing:.2em;box-shadow:0 0 24px var(--roze)}
+.s-a .banier .b-a{display:inline}
+.s-a .paraaf{color:#a98ad8}
+.s-a .maker-logo{background:linear-gradient(90deg,var(--roze),var(--cyaan))}
+
+/* ═════════════════════ B · 8-BIT PIXEL ═════════════════════ */
+.s-b{--geel:#fcfc54;--rood:#fc5454;--cyaan:#54fcfc;--groen:#54fc54;--blauw:#5454fc;--paars:#fc54fc;background:#000;color:#fff;font-family:"Press Start 2P",monospace}
+.s-b .achter-b{display:block;background:
+  radial-gradient(1px 1px at 12% 22%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 78% 12%,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 34% 70%,#aaa 50%,transparent 51%),radial-gradient(1px 1px at 88% 64%,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 55% 40%,#888 50%,transparent 51%),radial-gradient(1px 1px at 6% 88%,#fff 50%,transparent 51%),#000}
+.scan{position:fixed;inset:0;z-index:40;pointer-events:none;display:none;
+  background:repeating-linear-gradient(180deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 60%,rgba(0,0,0,.55) 100%)}
+.s-b .scan{display:block}
+.s-b .logo-b{display:block;text-align:center;line-height:1.25}
+.hud{display:flex;justify-content:space-between;gap:28px;font-size:12px;margin-bottom:18px;text-align:center}
+.hud span{color:var(--rood)}
+.hud b{display:block;color:#fff;font-weight:400;margin-top:6px}
+.lb-top{font-size:clamp(22px,4.6vw,56px);color:var(--geel);text-shadow:4px 4px 0 var(--rood),8px 8px 0 #a800a8}
+.lb-mid{font-size:clamp(28px,6vw,72px);color:var(--cyaan);text-shadow:4px 4px 0 var(--blauw),8px 8px 0 #00a8a8;margin-top:10px}
+.lb-hart{color:var(--rood);font-size:18px;letter-spacing:8px;margin-top:16px}
+.lb-coin{font-size:13px;color:#fff;margin-top:12px;animation:knipper 1s steps(1) infinite}
+@keyframes knipper{50%{opacity:0}}
+.px{box-shadow:0 -4px 0 0 var(--rand,#fff),0 4px 0 0 var(--rand,#fff),-4px 0 0 0 var(--rand,#fff),4px 0 0 0 var(--rand,#fff)}
+.s-b .bord{background:#000;padding:18px 16px 12px;box-shadow:0 -4px 0 0 #fff,0 4px 0 0 #fff,-4px 0 0 0 #fff,4px 0 0 0 #fff,inset 0 0 0 4px var(--blauw)}
+.s-b .bord-kop h2{margin:0;font-size:18px;color:var(--geel);font-weight:400}
+.s-b .bord-kop p{margin:0;font-size:9px;line-height:1.6;color:#aaa;text-transform:uppercase}
+.s-b .bord-kop p b{color:var(--rood);font-weight:400;animation:knipper 1s steps(1) infinite}
+.s-b .rij-kop{cursor:default;font-size:9px;color:var(--cyaan);padding:6px 8px}
+.s-b .rij:not(.rij-kop){padding:10px 8px;margin-top:4px;font-size:14px}
+.s-b .rij:not(.rij-kop):hover,.s-b .rij.gekozen{background:#1a1a5a}
+.s-b .rij.gekozen .ini::before{content:"▶";position:absolute;margin-left:-16px;font-size:10px;animation:knipper .6s steps(1) infinite}
+.s-b .pos .pn{display:none}.s-b .pos .po{display:inline}
+.s-b .pos{font-size:11px}
+.s-b .rij:nth-child(2){color:var(--geel)}.s-b .rij:nth-child(3){color:var(--cyaan)}.s-b .rij:nth-child(4){color:var(--groen)}
+.s-b .rij:nth-child(5){color:var(--paars)}.s-b .rij:nth-child(6){color:var(--rood)}
+.s-b .ini{position:relative;font-size:16px}
+.s-b .naam{font-size:9px;text-transform:uppercase;color:#bbb}
+.s-b .g{font-size:13px}
+.s-b .g.open{color:#fff;animation:knipper .8s steps(1) infinite}
+.s-b .tot{font-size:16px}
+.s-b .kaart{background:#000;padding:14px;gap:9px;--rand:#fff;
+  box-shadow:0 -4px 0 0 var(--rand),0 4px 0 0 var(--rand),-4px 0 0 0 var(--rand),4px 0 0 0 var(--rand),inset 0 0 0 4px var(--blauw)}
+.s-b .k-kop{display:flex;justify-content:space-between;align-items:center}
+.s-b .k-ini{font-size:22px;color:var(--kleur)}
+.s-b .k-rang{font-size:10px;color:#000;background:var(--geel);padding:5px 7px}
+.s-b .k-portret{background:#101060;box-shadow:inset 0 0 0 4px #000,inset 0 0 0 8px var(--blauw);image-rendering:pixelated;
+  background-image:linear-gradient(#18188a 50%,#101060 50%);background-size:100% 8px}
+.s-b .sil{display:none !important}.s-b .sil-px{display:block !important;fill:var(--kleur);shape-rendering:crispEdges}
+.s-b .k-naam{font-size:11px;line-height:1.5;text-transform:uppercase}
+.s-b .k-klasse{font-size:8px;color:var(--cyaan);text-transform:uppercase;margin-top:-4px}
+.s-b .stat{font-size:8px;grid-template-columns:76px 1fr 22px}
+.s-b .stat .balk{height:10px;background:#222}
+.s-b .stat .balk i{background:repeating-linear-gradient(90deg,var(--groen) 0 6px,transparent 6px 8px)}
+.s-b .stat b{font-weight:400;font-size:8px;text-align:right}
+.s-b .k-move{font-size:8px;color:var(--geel);line-height:1.6}
+.s-b .k-move .ster{font-size:0}.s-b .k-move .ster::before{content:"►";font-size:8px}
+.s-b .k-quote{font-size:8px;line-height:1.7;color:#ddd}
+.s-b .k-voet{margin-top:auto;display:flex;justify-content:space-between;font-size:8px;color:#888}
+.s-b .k-voet b{color:var(--geel);font-weight:400}
+.s-b .kaart.shiny{animation:pxrand 1.2s steps(1) infinite}
+@keyframes pxrand{0%{--rand:#fcfc54}25%{--rand:#fc54fc}50%{--rand:#54fcfc}75%{--rand:#fc5454}}
+@property --rand{syntax:"<color>";inherits:true;initial-value:#fff}
+.s-b .holo{background:
+  radial-gradient(3px 3px at 18% 20%,#fff 50%,transparent 51%),radial-gradient(3px 3px at 82% 30%,var(--geel) 50%,transparent 51%),
+  radial-gradient(3px 3px at 70% 72%,#fff 50%,transparent 51%),radial-gradient(3px 3px at 26% 64%,var(--cyaan) 50%,transparent 51%);
+  animation:knipper .5s steps(1) infinite}
+.s-b .banier{top:44%;left:0;right:0;text-align:center;padding:10px 0;background:var(--rood);color:#fff;font-size:11px;animation:knipper .7s steps(1) infinite}
+.s-b .banier .b-b{display:inline}
+.s-b .paraaf{color:#888;font-size:8px;letter-spacing:.1em}
+.s-b .maker-logo{background:var(--geel)}
+.s-b .maker-tekst{font-size:10px}
+
+/* ═════════════════════ C · GRAND PRIX ARCADE ═════════════════════ */
+.s-c{--geel:#ffc400;--oranje:#ff7a00;--rood:#e10600;--nacht:#070d24;--staal:#16204a;background:var(--nacht);color:#fff;font-family:"Barlow Condensed",sans-serif}
+.s-c .achter-c{display:block;background:
+  linear-gradient(112deg,transparent 0 58%,rgba(225,6,0,.75) 58% 61%,transparent 61% 63%,rgba(255,122,0,.75) 63% 65.5%,transparent 65.5% 67.5%,rgba(255,196,0,.75) 67.5% 69.5%,transparent 69.5%),
+  radial-gradient(ellipse at 20% 0%,#1b2a6b 0%,var(--nacht) 60%)}
+.ruit{position:absolute;left:0;right:0;top:0;height:22px;display:none;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/22px 22px;opacity:.9}
+.s-c .ruit{display:block}
+.snel{position:absolute;inset:0;background:repeating-linear-gradient(112deg,transparent 0 140px,rgba(255,255,255,.035) 140px 142px);animation:snel 1.2s linear infinite}
+@keyframes snel{to{background-position:-300px 0}}
+.s-c .logo-c{display:block;text-align:center;line-height:.9}
+.lc-top{font-family:"Racing Sans One",sans-serif;font-size:clamp(46px,8.4vw,108px);display:inline-block;transform:skewX(-10deg);letter-spacing:.01em;
+  background:linear-gradient(180deg,#fff7c2 0%,var(--geel) 35%,var(--oranje) 65%,var(--rood) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-text-stroke:2px #2a0a00;filter:drop-shadow(5px 5px 0 #000) drop-shadow(0 0 22px rgba(255,122,0,.45))}
+.lc-band{display:inline-block;margin-top:6px;background:var(--rood);transform:skewX(-16deg);padding:6px 34px;box-shadow:6px 6px 0 #000}
+.lc-band span{display:inline-block;transform:skewX(16deg);font-weight:900;font-style:italic;font-size:clamp(22px,3.4vw,40px);letter-spacing:.32em}
+.lc-tag{margin-top:12px;font-family:Teko,sans-serif;font-size:20px;letter-spacing:.5em;color:var(--geel)}
+.lc-tag::before,.lc-tag::after{content:"";display:inline-block;width:46px;height:12px;vertical-align:middle;margin:0 14px;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/12px 12px}
+.s-c .bord{background:rgba(7,13,36,.82);border-left:6px solid var(--geel);padding:16px 16px 12px;box-shadow:10px 10px 0 rgba(0,0,0,.5)}
+.s-c .bord-kop h2{margin:0;font-weight:900;font-style:italic;font-size:30px;letter-spacing:.06em;text-transform:uppercase}
+.s-c .bord-kop h2::after{content:" — TIMING";color:var(--geel)}
+.s-c .bord-kop p{margin:0;font-family:Teko,sans-serif;font-size:18px;letter-spacing:.1em;color:#9fb0e8;text-transform:uppercase}
+.s-c .bord-kop p b{color:var(--geel);font-weight:600}
+.s-c .rij-kop{cursor:default;font-family:Teko,sans-serif;font-size:16px;letter-spacing:.12em;color:#8fa0d8;padding:0 10px}
+.s-c .rij:not(.rij-kop){margin-top:5px;padding:0 10px 0 0;height:50px;background:linear-gradient(90deg,var(--staal),#0d1534);position:relative;transform:skewX(-8deg);transition:.2s}
+.s-c .rij:not(.rij-kop)>*{transform:skewX(8deg)}
+.s-c .rij:not(.rij-kop)::before{content:"";position:absolute;left:52px;top:0;bottom:0;width:6px;background:var(--kleur)}
+.s-c .rij:not(.rij-kop):hover,.s-c .rij.gekozen{background:linear-gradient(90deg,#24316b,#121c45);outline:2px solid var(--geel)}
+.s-c .pos{align-self:stretch;display:flex;align-items:center;justify-content:center;background:#fff;color:#000;font-family:Teko,sans-serif;font-weight:700;font-size:30px;transform:none !important}
+.s-c .rij:nth-child(2) .pos{background:var(--geel)}
+.s-c .ini{font-family:Teko,sans-serif;font-weight:700;font-size:30px;letter-spacing:.06em;padding-left:12px}
+.s-c .naam{font-weight:600;font-style:italic;font-size:18px}
+.s-c .naam .gap{display:block;font-family:Teko,sans-serif;font-size:15px;letter-spacing:.08em;color:#9fb0e8;line-height:.9}
+.s-c .rij:nth-child(2) .naam .gap{color:var(--geel)}
+.s-c .g{font-family:Teko,sans-serif;font-weight:500;font-size:24px}
+.s-c .g.open{color:var(--oranje);animation:puls 1.2s ease-in-out infinite}
+.s-c .tot{font-family:Teko,sans-serif;font-weight:700;font-size:32px;color:var(--geel)}
+.s-c .kaart{background:linear-gradient(160deg,#1a2a6e 0%,#0a1233 55%,#070d24 100%);padding:0 0 18px;gap:6px;border:3px solid #fff;
+  clip-path:polygon(0 0,86% 0,100% 7%,100% 100%,14% 100%,0 93%);box-shadow:none}
+.s-c .k-kop{display:flex;align-items:stretch;background:var(--kleur);color:#000}
+.s-c .k-rang{font-family:Teko,sans-serif;font-weight:700;font-size:36px;line-height:1;padding:6px 12px 0;background:#000;color:#fff}
+.s-c .k-ini{font-family:"Racing Sans One",sans-serif;font-size:28px;padding:6px 14px 0;line-height:1.1}
+.s-c .k-portret{margin:0 12px;flex-basis:36%;background:
+  repeating-linear-gradient(112deg,transparent 0 22px,rgba(255,255,255,.07) 22px 26px),linear-gradient(180deg,#2c3f99,#0d1640);border:2px solid rgba(255,255,255,.3)}
+.s-c .k-portret::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/14px 14px;opacity:.9}
+.s-c .sil{fill:#060a1e}
+.s-c .k-naam,.s-c .k-klasse,.s-c .k-stats,.s-c .k-move,.s-c .k-quote,.s-c .k-voet{margin:0 14px}
+.s-c .k-naam{font-weight:900;font-style:italic;font-size:22px;line-height:1;text-transform:uppercase}
+.s-c .k-klasse{font-family:Teko,sans-serif;font-size:18px;letter-spacing:.18em;color:var(--geel);text-transform:uppercase;margin-top:-6px}
+.s-c .stat{font-family:Teko,sans-serif;font-size:15px;line-height:1;letter-spacing:.1em;color:#c3cdf2}
+.s-c .stat .balk{background:rgba(255,255,255,.12);transform:skewX(-20deg)}
+.s-c .stat .balk i{background:linear-gradient(90deg,var(--geel),var(--oranje),var(--rood))}
+.s-c .stat b{font-size:18px;color:#fff;text-align:right}
+.s-c .k-move{font-weight:800;font-style:italic;font-size:15px;color:var(--geel);text-transform:uppercase}
+.s-c .k-quote{font-style:italic;font-weight:600;font-size:16px;line-height:1.1;color:#dfe5ff}
+.s-c .k-voet{margin-top:auto;display:flex;justify-content:space-between;font-family:Teko,sans-serif;font-size:15px;letter-spacing:.14em;color:#8fa0d8}
+.s-c .k-voet b{color:var(--geel)}
+.s-c .kaart.shiny{border-color:var(--geel);background:linear-gradient(160deg,#6b4a00 0%,#2b1d00 45%,#0a0700 100%)}
+.s-c .kaart.shiny .k-kop{background:linear-gradient(90deg,#fff1a8,#ffc400,#b8860b)}
+.s-c .holo{background:linear-gradient(110deg,transparent 25%,rgba(255,240,170,.55) 42%,rgba(255,255,255,.75) 48%,rgba(255,200,60,.55) 54%,transparent 70%);
+  background-size:260% 260%;mix-blend-mode:overlay;animation:holo 2.6s linear infinite}
+.s-c .banier{top:27%;left:-6%;right:-6%;text-align:center;padding:4px 0;background:var(--rood);transform:rotate(-7deg);box-shadow:0 6px 0 #000;
+  font-weight:900;font-style:italic;font-size:26px;letter-spacing:.22em}
+.s-c .banier .b-c{display:inline}
+.s-c .paraaf{color:#8fa0d8;font-family:Teko,sans-serif;font-size:14px;letter-spacing:.2em}
+.s-c .maker-logo{background:linear-gradient(180deg,#fff3c4,#ffc400 55%,#ff7a00)}
+</style>
+</head>
+<body class="s-a">
+
+<nav class="wissel" aria-label="Kies een stijl">
+  <button data-stijl="a" class="aan">A · Neon</button>
+  <button data-stijl="b">B · Pixel</button>
+  <button data-stijl="c">C · Grand Prix</button>
+  <span class="sep"></span>
+  <button id="shinyKnop" title="Toon de winnaarsversie van de kaart">✦ Shiny</button>
+</nav>
+<div class="uitleg">Stijlvoorbeeld met nepscores · klik op een speler om zijn kaart te zien</div>
+
+<div class="achter achter-a"><div class="zon"></div><div class="zon-streep"></div><div class="vloer"></div></div>
+<div class="achter achter-b"></div>
+<div class="achter achter-c"><div class="snel"></div><div class="ruit"></div></div>
+<div class="scan"></div>
+
+<main class="podium">
+  <header class="logo-plek">
+    <div class="logo logo-a">
+      <div class="la-top">NIEUWLAATS</div>
+      <div class="la-script">Spelen</div>
+      <div class="la-tag">★ HIGHSCORE EDITIE 2026 ★</div>
+    </div>
+    <div class="logo logo-b">
+      <div class="hud"><span>1UP<b id="hud1">00</b></span><span>HI-SCORE<b id="hud2">00</b></span><span>CREDIT<b>05</b></span></div>
+      <div class="lb-top">NIEUWLAATS</div>
+      <div class="lb-mid">SPELEN</div>
+      <div class="lb-hart">♥♥♥♥♥</div>
+      <div class="lb-coin">INSERT COIN</div>
+    </div>
+    <div class="logo logo-c">
+      <div class="lc-top">NIEUWLAATS</div><br>
+      <div class="lc-band"><span>SPELEN</span></div>
+      <div class="lc-tag">GRAND PRIX 2026</div>
+    </div>
+  </header>
+
+  <section class="bord">
+    <div class="bord-kop">
+      <h2>HIGH SCORES</h2>
+      <p>na 3 van 4 spellen · volgende: <b>Heat — finale</b></p>
+    </div>
+    <div id="rijen"></div>
+  </section>
+
+  <aside class="kaart-plek" id="kaartPlek"></aside>
+
+  <footer class="voet">
+    <div class="paraaf" id="paraaf"><span>gemaakt door</span><span class="maker-logo"></span><span class="maker-tekst">Guido Nieuwlaat</span></div>
+  </footer>
+</main>
+
+<script>
+const SPELLEN = ['HIT', 'EK', 'KOT', 'HEAT'];
+const ORD = ['1ST', '2ND', '3RD', '4TH', '5TH'];
+// Voorbeeldspelers en nepscores (6-4-3-2-1, Heat nog te spelen)
+const SPELERS = [
+  { ini:'GDN', naam:'Guido Nieuwlaat',     kleur:'#22e6ff', klasse:'Spelleider',       move:'De Rustige Rekenaar', quote:'Balans wint van bluf.',      stats:[62,70,88], pts:[6,4,3,null] },
+  { ini:'WJH', naam:'Willem Jan Hanegraaf', kleur:'#ff4d4d', klasse:'Coach op het veld', move:'Vol Erin!',           quote:'Kritiek? Brandstof!',        stats:[84,61,77], pts:[2,6,2,null] },
+  { ini:'NLS', naam:'Niels Zon',            kleur:'#ffd23f', klasse:'Strateeg',          move:'Lange Termijn',       quote:'Eerst denken, dan winnen.',  stats:[71,52,95], pts:[3,1,4,null] },
+  { ini:'SND', naam:'Sander van Nunen',     kleur:'#3bff8a', klasse:'Boulderaar',        move:'Flow Onder Druk',     quote:'De volgende poging is beter.', stats:[66,74,82], pts:[4,2,6,null] },
+  { ini:'???', naam:'Speler 5',             kleur:'#c07bff', klasse:'Mystery Guest',     move:'Nog onbekend',        quote:'…',                          stats:[50,50,50], pts:[1,3,1,null] },
+];
+const STATNAMEN = ['BLUF', 'GELUK', 'STRATEGIE'];
+
+const totaal = p => p.pts.reduce((s, v) => s + (v || 0), 0);
+const rangorde = [...SPELERS].sort((a, b) => totaal(b) - totaal(a));
+const leider = totaal(rangorde[0]);
+let gekozen = rangorde[0];
+let shiny = false;
+
+const SIL = `<svg class="sil" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="36" r="18"/><path d="M12 100C12 72 30 60 50 60s38 12 38 40z"/></svg>`;
+const SILPX = `<svg class="sil-px" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="2" width="6" height="1"/><rect x="4" y="3" width="8" height="5"/><rect x="5" y="8" width="6" height="1"/><rect x="7" y="9" width="2" height="1"/><rect x="4" y="10" width="8" height="1"/><rect x="3" y="11" width="10" height="1"/><rect x="2" y="12" width="12" height="4"/><rect x="5" y="5" width="2" height="1" fill="#000"/><rect x="9" y="5" width="2" height="1" fill="#000"/></svg>`;
+
+function tekenBord() {
+  const kop = `<div class="rij rij-kop"><span>POS</span><span>INI</span><span>NAAM</span>${SPELLEN.map(s => `<span>${s}</span>`).join('')}<span>TOT</span></div>`;
+  const rijen = rangorde.map((p, i) => {
+    const t = totaal(p);
+    const gap = i === 0 ? 'LEADER' : `−${leider - t} PT`;
+    return `<div class="rij${p === gekozen ? ' gekozen' : ''}" data-ini="${p.ini}" style="--kleur:${p.kleur}">
+      <span class="pos"><span class="pn">${i + 1}</span><span class="po">${ORD[i]}</span></span>
+      <span class="ini">${p.ini}</span>
+      <span class="naam"><b>${p.naam}</b><i class="gap">${gap}</i></span>
+      ${p.pts.map(v => `<span class="g${v == null ? ' open' : ''}">${v == null ? '?' : v}</span>`).join('')}
+      <span class="tot">${t}</span></div>`;
+  }).join('');
+  document.getElementById('rijen').innerHTML = kop + rijen;
+  document.querySelectorAll('.rij[data-ini]').forEach(r => r.onclick = () => {
+    gekozen = SPELERS.find(p => p.ini === r.dataset.ini); tekenBord(); tekenKaart();
+  });
+  document.getElementById('hud1').textContent = String(totaal(gekozen)).padStart(2, '0');
+  document.getElementById('hud2').textContent = String(leider).padStart(2, '0');
+}
+
+function tekenKaart() {
+  const p = gekozen, rang = rangorde.indexOf(p) + 1;
+  document.getElementById('kaartPlek').innerHTML = `
+  <article class="kaart${shiny ? ' shiny' : ''}" style="--kleur:${p.kleur}">
+    <div class="k-kop"><span class="k-rang">#${rang}</span><span class="k-ini">${p.ini}</span></div>
+    <div class="k-portret">${SIL}${SILPX}</div>
+    <div class="k-naam">${p.naam}</div>
+    <div class="k-klasse">${p.klasse}</div>
+    <div class="k-stats">${p.stats.map((v, i) => `<div class="stat"><span>${STATNAMEN[i]}</span><span class="balk"><i style="width:${v}%"></i></span><b>${v}</b></div>`).join('')}</div>
+    <div class="k-move"><span class="ster">★</span> ${p.move}</div>
+    <div class="k-quote">“${p.quote}”</div>
+    <div class="k-voet"><span>NIEUWLAATS SPELEN '26</span><b>${totaal(p)} PTS</b></div>
+    <div class="holo"></div>
+    <div class="banier"><span class="b-a">NEW HIGH SCORE</span><span class="b-b">NEW HIGH SCORE!</span><span class="b-c">CHAMPION</span></div>
+  </article>`;
+}
+
+// k-kop: in A en B initialen links, rang rechts
+const volgordeCss = document.createElement('style');
+volgordeCss.textContent = '.s-a .k-ini,.s-b .k-ini{order:-1}';
+document.head.appendChild(volgordeCss);
+
+document.querySelectorAll('.wissel [data-stijl]').forEach(b => b.onclick = () => {
+  document.body.className = 's-' + b.dataset.stijl;
+  document.querySelectorAll('.wissel [data-stijl]').forEach(x => x.classList.toggle('aan', x === b));
+});
+document.getElementById('shinyKnop').onclick = e => {
+  shiny = !shiny; e.currentTarget.classList.toggle('aan', shiny); tekenKaart();
+};
+
+// Paraaf: handtekening als masker in de kleur van de stijl; offline valt hij terug op tekst
+(function paraaf() {
+  const url = 'https://pqhmigdxuiulxoyofoba.supabase.co/storage/v1/object/public/stijl/logo/guido-nieuwlaat-wit.svg';
+  const zet = svg => {
+    const vb = (svg.match(/viewBox="([^"]+)"/) || [])[1];
+    const el = document.getElementById('paraaf');
+    if (vb) { const [, , w, h] = vb.split(/[\s,]+/).map(Number); if (w && h) el.style.setProperty('--ar', w / h); }
+    el.style.setProperty('--logo', `url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}")`);
+    el.classList.add('ok');
+  };
+  const bewaard = localStorage.getItem('paraaf-svg');
+  if (bewaard) zet(bewaard);
+  fetch(url).then(r => r.ok ? r.text() : Promise.reject()).then(svg => {
+    if (svg.includes('<svg')) { localStorage.setItem('paraaf-svg', svg); zet(svg); }
+  }).catch(() => {});
+})();
+
+tekenBord();
+tekenKaart();
+</script>
+</body>
+</html>
